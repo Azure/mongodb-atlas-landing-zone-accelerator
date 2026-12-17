@@ -1,5 +1,5 @@
 module "naming" {
-  source  = "Azure/naming/azurerm"
-  version = "0.4.2"
+  source  = "Azure/avm-utl-naming/azure"
+  version = "0.3.0"
   suffix  = ["application"]
 }
