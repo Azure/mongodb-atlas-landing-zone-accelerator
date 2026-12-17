@@ -60,7 +60,7 @@ module "kv" {
   source                               = "../../../../../modules/keyvault"
   resource_group_name                  = data.azurerm_resource_group.infrastructure_rg.name
   location                             = local.region_definition.azure_region
-  key_vault_name                       = module.naming.names.key_vault.name_unique
+  key_vault_name                       = module.naming.names.key_vault_vault.name_unique
   tenant_id                            = data.azurerm_client_config.current.tenant_id
   mongo_atlas_client_secret            = local.mongo_atlas_client_secret
   admin_object_id                      = data.azurerm_client_config.current.object_id
