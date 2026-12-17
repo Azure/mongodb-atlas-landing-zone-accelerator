@@ -64,9 +64,9 @@ locals {
       observability_function_app_subnet_prefixes = ["10.0.0.16/28"]
       private_endpoints_subnet_prefixes          = ["10.0.0.32/27"]
       test_app_subnet_prefixes                   = ["10.0.0.64/28"] # This subnet is for step 2, which is optional and used to validate the connection with the cluster.
-      app_workload_subnet_name                   = "${module.infrastructure_naming["zoneA"].names.subnet.name_unique}-mongodb-app-workload-endpoint"
-      observability_function_app_subnet_name     = "${module.infrastructure_naming["zoneA"].names.subnet.name_unique}-function-app"
-      private_endpoints_subnet_name              = "${module.infrastructure_naming["zoneA"].names.subnet.name_unique}-shared-private-endpoints"
+      app_workload_subnet_name                   = "${module.infrastructure_naming["zoneA"].names.virtual_network_subnet.name_unique}-mongodb-app-workload-endpoint"
+      observability_function_app_subnet_name     = "${module.infrastructure_naming["zoneA"].names.virtual_network_subnet.name_unique}-function-app"
+      private_endpoints_subnet_name              = "${module.infrastructure_naming["zoneA"].names.virtual_network_subnet.name_unique}-shared-private-endpoints"
       deploy_observability_function              = true
       node_count                                 = 2
     }
@@ -77,7 +77,7 @@ locals {
       address_space                 = ["10.0.0.128/27"]
       app_workload_subnet_prefixes  = ["10.0.0.128/28"]
       test_app_subnet_prefixes      = ["10.0.0.144/28"] # This subnet is for step 2, which is optional and used to validate the connection with the cluster.
-      app_workload_subnet_name      = "${module.infrastructure_naming["zoneB"].names.subnet.name_unique}-mongodb-app-workload-endpoint"
+      app_workload_subnet_name      = "${module.infrastructure_naming["zoneB"].names.virtual_network_subnet.name_unique}-mongodb-app-workload-endpoint"
       deploy_observability_function = false
       node_count                    = 2
     }
@@ -88,7 +88,7 @@ locals {
       address_space                 = ["10.0.0.160/27"]
       app_workload_subnet_prefixes  = ["10.0.0.160/28"]
       test_app_subnet_prefixes      = ["10.0.0.176/28"] # This subnet is for step 2, which is optional and used to validate the connection with the cluster.
-      app_workload_subnet_name      = "${module.infrastructure_naming["zoneC"].names.subnet.name_unique}-mongodb-app-workload-endpoint"
+      app_workload_subnet_name      = "${module.infrastructure_naming["zoneC"].names.virtual_network_subnet.name_unique}-mongodb-app-workload-endpoint"
       deploy_observability_function = false
       node_count                    = 1
     }

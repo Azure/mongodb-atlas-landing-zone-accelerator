@@ -77,7 +77,7 @@ module "kv" {
 
 # --- Log Analytics Workspace (single region) ---
 resource "azurerm_log_analytics_workspace" "regional" {
-  name                       = module.naming.names.log_analytics_workspace.name_unique
+  name                       = module.naming.names.operational_insights_workspace.name_unique
   location                   = local.region_definition.azure_region
   resource_group_name        = data.terraform_remote_state.devops.outputs.resource_group_names.infrastructure["unique"].name
   sku                        = local.log_analytics_workspace_sku
@@ -92,9 +92,9 @@ module "monitoring" {
 
   workspace_id                           = azurerm_log_analytics_workspace.regional.id
   ampls_assoc_name                       = "${azurerm_log_analytics_workspace.regional.name}-ampls-association"
-  app_insights_name                      = module.naming.names.application_insights.name_unique
+  app_insights_name                      = module.naming.names.component.name_unique
   location                               = local.region_definition.azure_region
-  private_link_scope_name                = "ampls-${module.naming.names.log_analytics_workspace.name_unique}"
+  private_link_scope_name                = "ampls-${module.naming.names.operational_insights_workspace.name_unique}"
   private_link_scope_resource_group_name = data.azurerm_resource_group.infrastructure_rg.name
   monitoring_ampls_subnet_id             = module.network.subnet_ids["private_endpoints"]
   pe_name                                = module.naming.names.private_endpoint.name_unique
@@ -110,8 +110,8 @@ module "observability_function" {
   source                           = "../../../../../modules/observability_function"
   resource_group_name              = data.azurerm_resource_group.infrastructure_rg.name
   location                         = local.region_definition.azure_region
-  function_app_name                = module.naming.names.function_app.name_unique
-  service_plan_name                = module.naming.names.app_service_plan.name_unique
+  function_app_name                = module.naming.names.site_function_app.name_unique
+  service_plan_name                = module.naming.names.server_farm.name_unique
   storage_account_name             = module.naming.names.storage_account.name_unique
   app_insights_connection_string   = module.monitoring.app_insights_connection_string
   mongo_atlas_client_id            = local.mongo_atlas_client_id

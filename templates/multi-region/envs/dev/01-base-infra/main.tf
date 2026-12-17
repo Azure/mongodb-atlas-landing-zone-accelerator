@@ -78,7 +78,7 @@ module "kv" {
   source                               = "../../../../../modules/keyvault"
   resource_group_name                  = data.azurerm_resource_group.infrastructure_rgs["zoneA"].name
   location                             = local.regions["zoneA"].location
-  key_vault_name                       = module.naming.names.key_vault.name_unique
+  key_vault_name                       = module.naming.names.key_vault_vault.name_unique
   tenant_id                            = data.azurerm_client_config.current.tenant_id
   mongo_atlas_client_secret            = local.mongo_atlas_client_secret
   admin_object_id                      = data.azurerm_client_config.current.object_id
@@ -97,7 +97,7 @@ module "kv" {
 resource "azurerm_log_analytics_workspace" "regional" {
   for_each = local.regions
 
-  name                       = "${module.naming.names.log_analytics_workspace.name_unique}-${each.key}"
+  name                       = "${module.naming.names.operational_insights_workspace.name_unique}-${each.key}"
   location                   = each.value.location
   resource_group_name        = data.azurerm_resource_group.infrastructure_rgs[each.key].name
   sku                        = local.log_analytics_workspace_sku
@@ -112,9 +112,9 @@ module "monitoring" {
 
   workspace_id                           = azurerm_log_analytics_workspace.regional["zoneA"].id
   ampls_assoc_name                       = "${azurerm_log_analytics_workspace.regional["zoneA"].name}-ampls-association"
-  app_insights_name                      = module.naming.names.application_insights.name_unique
+  app_insights_name                      = module.naming.names.component.name_unique
   location                               = local.regions["zoneA"].location
-  private_link_scope_name                = "ampls-${module.naming.names.log_analytics_workspace.name_unique}"
+  private_link_scope_name                = "ampls-${module.naming.names.operational_insights_workspace.name_unique}"
   private_link_scope_resource_group_name = data.azurerm_resource_group.infrastructure_rgs["zoneA"].name
   monitoring_ampls_subnet_id             = module.network["zoneA"].subnet_ids["private_endpoints"]
   pe_name                                = module.naming.names.private_endpoint.name_unique
@@ -132,8 +132,8 @@ module "observability_function" {
   source                           = "../../../../../modules/observability_function"
   resource_group_name              = data.azurerm_resource_group.infrastructure_rgs["zoneA"].name
   location                         = local.regions["zoneA"].location
-  function_app_name                = module.naming.names.function_app.name_unique
-  service_plan_name                = module.naming.names.app_service_plan.name_unique
+  function_app_name                = module.naming.names.site_function_app.name_unique
+  service_plan_name                = module.naming.names.server_farm.name_unique
   storage_account_name             = module.naming.names.storage_account.name_unique
   app_insights_connection_string   = module.monitoring.app_insights_connection_string
   mongo_atlas_client_id            = local.mongo_atlas_client_id
